@@ -21,6 +21,7 @@ in
     ./herdr.nix
     ./hyprland
     ./kitty.nix
+    ./neovim.nix
     ./tmux.nix
     ./pi.nix
   ];
