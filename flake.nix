@@ -58,7 +58,29 @@
       pkgs = import nixpkgs { inherit system; };
       unstable = import nixpkgs-unstable { inherit system; };
 
-      piPackage = unstable.pi-coding-agent;
+      piPackage =
+        if nixpkgs.lib.versionAtLeast unstable.pi-coding-agent.version "1.6.0" then
+          unstable.pi-coding-agent
+        else
+          unstable.pi-coding-agent.overrideAttrs (
+            finalAttrs: _: {
+              version = "1.6.0";
+              src = unstable.fetchFromGitHub {
+                owner = "earendil-works";
+                repo = "pi";
+                tag = "v${finalAttrs.version}";
+                hash = "sha256-UVQnOMYikjxi7JREcxPZh/Uamy0l4rBvhawHR/MZZgo=";
+              };
+              npmDeps = unstable.fetchNpmDeps {
+                inherit (finalAttrs) src;
+                hash = "sha256-V7fRy44X50tqfFewWQ/k5UjvUt+AoMOZkTw/v0bib6o=";
+              };
+              modelData = unstable.fetchurl {
+                url = "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-${finalAttrs.version}.tgz";
+                hash = "sha256-1oMS7FdLyVnLf+4m2k9IdtBnrtm7vnbodjWeYNIpR0c=";
+              };
+            }
+          );
       # An unrelated file manager is also named rodeo. Prefer only the Herdr client.
       rodeo =
         if builtins.elem (unstable.rodeo.meta.homepage or null) [
