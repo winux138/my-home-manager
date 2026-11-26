@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  home.packages = [ pkgs.azure-cli ];
+  home.packages = [ pkgs.azure-cli pkgs.sccache ];
   home.shellAliases.ls = "eza";
 
   programs.gh = {
