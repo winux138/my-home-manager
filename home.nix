@@ -26,22 +26,7 @@ in
 
       xclip
       arandr
-      direnv
-
-      fd
-      ripgrep
       parallel
-      ouch
-      tmux
-      fastfetch
-      bat
-      bottom
-      htop
-      fzf
-      eza
-      dust
-      tree
-      curl
 
       # fonts
       font-awesome

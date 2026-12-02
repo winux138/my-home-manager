@@ -118,27 +118,7 @@ in
       keepassxc
       brightnessctl
       wl-clipboard
-      dust
-
-      direnv
       zathura
-
-      fd
-      ripgrep
-      ouch
-      tmux
-      fastfetch
-      bat
-      bottom
-      htop
-      fzf
-      eza
-      dust
-      tree
-      curl
-      rsync
-
-      direnv
 
       # fonts
       font-awesome

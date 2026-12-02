@@ -1,4 +1,3 @@
-{ pkgs, ... }:
 {
   imports = [
     ./cli-common.nix
@@ -30,24 +29,6 @@
   };
 
   home = {
-    packages = with pkgs; [
-      bat
-      bottom
-      curl
-      direnv
-      dust
-      eza
-      fastfetch
-      fd
-      fzf
-      htop
-      ouch
-      ripgrep
-      rsync
-      tmux
-      tree
-    ];
-
     username = "root";
     homeDirectory = "/root";
 

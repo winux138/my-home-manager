@@ -194,6 +194,7 @@
           inherit pkgs;
           extraSpecialArgs = { inherit piPackage; };
           modules = [
+            ./cli-common.nix
             ./fish.nix
             ./pi.nix
             {

@@ -1,6 +1,24 @@
 { pkgs, ... }:
 {
-  home.packages = [ pkgs.azure-cli pkgs.sccache ];
+  home.packages = with pkgs; [
+    (azure-cli.withExtensions [ azure-cli.extensions.azure-devops ])
+    bat
+    bottom
+    curl
+    direnv
+    dust
+    eza
+    fastfetch
+    fd
+    fzf
+    htop
+    ouch
+    ripgrep
+    rsync
+    sccache
+    tmux
+    tree
+  ];
   home.shellAliases.ls = "eza";
 
   programs.gh = {
