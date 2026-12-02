@@ -26,6 +26,9 @@ in
     ./pi.nix
   ];
 
+  # Keep Rodeo's Ona shortcut in sync with Herdr's.
+  xdg.configFile."rodeo/config.toml".source = config.xdg.configFile."herdr/config.toml".source;
+
   programs.home-manager.enable = true;
   nixpkgs.config.allowUnfree = true;
 

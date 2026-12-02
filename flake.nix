@@ -97,7 +97,7 @@
         # Keep the private project URL and provisioning logic out of this flake.
         text = ''
           export PATH="$PATH:${pkgs.openssh}/bin"
-          exec ${pkgs.bash}/bin/bash "$HOME/Work/Rust/ona/scripts/ona-new" "$@"
+          exec ${pkgs.bash}/bin/bash "$HOME/Work/ona/scripts/ona-new" "$@"
         '';
       };
 

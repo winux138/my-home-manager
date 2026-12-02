@@ -21,10 +21,6 @@ in
         auto_switch = false;
       };
 
-      terminal = {
-        default_shell = "${pkgs.fish}/bin/fish";
-      };
-
       update = {
         version_check = false;
       };
