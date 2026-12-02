@@ -45,6 +45,7 @@
 
   outputs =
     {
+      self,
       nixpkgs,
       nixpkgs-unstable,
       home-manager,
@@ -93,7 +94,14 @@
       ona = pkgs.callPackage ./ona.nix { };
       onaNew = pkgs.writeShellApplication {
         name = "ona-new";
-        runtimeInputs = [ ona unstable.herdr-core pkgs.jq pkgs.coreutils ];
+        runtimeInputs = [
+          ona
+          unstable.herdr-core
+          pkgs.jq
+          pkgs.coreutils
+          pkgs.gnutar
+        ];
+        runtimeEnv.ONA_HOME_MANAGER_FLAKE = "${self.outPath}";
         # Keep the private project URL and provisioning logic out of this flake.
         text = ''
           export PATH="$PATH:${pkgs.openssh}/bin"
@@ -181,6 +189,23 @@
           ];
         };
         ubuntu-office = officeHome;
+        # Scratch Ona VM account. Keep Ona's Bash setup and default shell.
+        ona-scratch = home-manager.lib.homeManagerConfiguration {
+          inherit pkgs;
+          extraSpecialArgs = { inherit piPackage; };
+          modules = [
+            ./fish.nix
+            ./pi.nix
+            {
+              targets.genericLinux.enable = true;
+              home = {
+                username = "vscode";
+                homeDirectory = "/home/vscode";
+                stateVersion = "26.05";
+              };
+            }
+          ];
+        };
         # Headless container / devcontainer: terminal tooling only, runs as root.
         ona = home-manager.lib.homeManagerConfiguration {
           extraSpecialArgs = { inherit inputs unstable piPackage; };
