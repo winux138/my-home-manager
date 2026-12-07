@@ -24,6 +24,7 @@ in
     ./neovim.nix
     ./tmux.nix
     ./pi.nix
+    ./pi-session-backup.nix
   ];
 
   # Keep Rodeo's Ona shortcut in sync with Herdr's.
