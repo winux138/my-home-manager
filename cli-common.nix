@@ -23,7 +23,10 @@
 
   programs.gh = {
     enable = true;
-    extensions = [ pkgs.gh-stack ];
+    extensions = [
+      pkgs.gh-stack
+      pkgs.gh-dash
+    ];
     gitCredentialHelper.enable = false;
   };
 }
