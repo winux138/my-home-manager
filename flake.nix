@@ -199,7 +199,19 @@
             ./pi.nix
             {
               targets.genericLinux.enable = true;
+              programs.helix = {
+                enable = true;
+                defaultEditor = true;
+              };
               home = {
+                packages = with pkgs; [
+                  delta
+                  git-lfs
+                  lazygit
+                  pkgs.neovim
+                  pandoc
+                  plantuml
+                ];
                 username = "vscode";
                 homeDirectory = "/home/vscode";
                 stateVersion = "26.05";
