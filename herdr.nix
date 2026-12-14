@@ -41,7 +41,7 @@ in
           key = "prefix+alt+n";
           type = "popup";
           description = "New Ona VM (Herdr Core)";
-          command = "${lib.getExe specialArgs.onaNew}; printf '\\nPress Enter to close.'; read -r answer";
+          command = "\"$HOME/.nix-profile/bin/ona-new\"; printf '\\nPress Enter to close.'; read -r answer";
         }
       ];
     });
