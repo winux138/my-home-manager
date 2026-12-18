@@ -12,9 +12,11 @@
 
 ## Errors and Result
 
+<!-- Disabled: conflicts with skills/write-it-normal/SKILL.md (allows anyhow when nothing matches on the error).
 - Use `thiserror` for typed library/crate errors.
 - For `Result`, always spell both type parameters explicitly with `std::result::Result<T, E>`.
 - Do not use a `Result` alias.
+-->
 - Do not use stringly error types such as `std::result::Result<T, String>` unless the value is truly user-facing text and not an error model.
 
 ## JSON and serialization
@@ -51,18 +53,22 @@ enum CommentAuthor {
 }
 ```
 
+<!-- Disabled: conflicts with skills/write-it-normal/SKILL.md (prefers &mut self methods when mutating one argument).
 ## Mutability
 
 - Avoid function parameters of type `&mut T` unless there is a very strong reason.
 - Prefer owned values transformed into owned values, immutable borrows, or local internal mutability hidden inside a function.
 - Local `mut` inside a function is fine when it keeps the public API simple.
 - Pixel/canvas style code can justify `&mut` if documented.
+-->
 
+<!-- Disabled: conflicts with skills/write-it-normal/SKILL.md (line count is not the measure; avoid splitting single-use helpers).
 ## Function size
 
 - Target functions at 40 lines or less.
 - Exceptions should be rare and justified by readability.
 - Split into helper functions/modules when a function grows.
+-->
 
 ## Traits and modularity
 

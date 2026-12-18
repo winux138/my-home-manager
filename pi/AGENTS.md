@@ -11,10 +11,17 @@ From the first response, read and apply `skills/simple-english/SKILL.md` relativ
 From the first response, read and apply `skills/kem-reply/SKILL.md` relative to this file.
 -->
 
+## Default Coding Approach: Write It Normal
+
+For every coding task, read and apply `skills/write-it-normal/SKILL.md` relative to this file
+before planning or editing.
+
+<!-- Disabled in favor of skills/write-it-normal/SKILL.md. Remains on disk but excluded in pi.nix.
 ## Default Coding Approach: Ponytail
 
 For every coding task, read and apply `skills/ponytail/SKILL.md` relative to this file before
 planning or editing.
+-->
 
 ## User-Authored Domain Modeling
 
