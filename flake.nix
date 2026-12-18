@@ -208,7 +208,7 @@
                   delta
                   git-lfs
                   lazygit
-                  pkgs.neovim
+                  neovim # Configured package defined above, not pkgs.neovim.
                   pandoc
                   plantuml
                 ];
