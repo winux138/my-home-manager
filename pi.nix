@@ -33,6 +33,10 @@ let
     defaultThinkingLevel = "max";
     enableInstallTelemetry = false;
     hideThinkingBlock = false;
+    npmCommand = [ "${pkgs.nodejs}/bin/npm" ];
+    packages = [
+      "npm:pi-subagents@0.91.0"
+    ];
     # Keep disabled skills on disk. Remove these exclusions to re-enable discovery.
     skills = [
       "-skills/simple-english/SKILL.md"
