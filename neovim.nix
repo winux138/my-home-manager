@@ -196,6 +196,8 @@
         };
       };
 
+      visuals.fidget-nvim.enable = true;
+
       lsp = {
         enable = true;
         servers.rust-analyzer.settings."rust-analyzer" = {
