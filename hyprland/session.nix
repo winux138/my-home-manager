@@ -36,6 +36,7 @@ let
       state="''${XDG_RUNTIME_DIR:?XDG_RUNTIME_DIR is not set}/hypr-session"
       mkdir -p "$state"
       export PATH="$HOME/.nix-profile/bin:/etc/profiles/per-user/$USER/bin:$PATH"
+      cd "''${HOME:?HOME is not set}"
 
       outer_pid="" inner_pid="" sync_pid="" outer_instance="" inner_instance="" cleaning=false
       cleanup() {
