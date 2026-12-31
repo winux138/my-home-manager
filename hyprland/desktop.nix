@@ -7,6 +7,7 @@
   wrap,
 }:
 let
+  withoutNixGL = import ./without-nixgl.nix { inherit pkgs; };
   blueLight = pkgs.writeShellApplication {
     name = "blue-light";
     runtimeInputs = [
@@ -191,6 +192,11 @@ let
         substituteInPlace services/Hypr.qml \
           --replace-fail 'return Hyprland.monitorFor(screen);' \
             'return monitors.values.find(m => m.name === screen?.name) ?? null;'
+        substituteInPlace modules/launcher/services/Apps.qml \
+          --replace-fail 'command: [...GlobalConfig.general.apps.terminal, `''${Quickshell.shellDir}/assets/wrap_term_launch.sh`, ...entry.command],' \
+            'command: ["${pkgs.lib.getExe withoutNixGL.package}", ...GlobalConfig.general.apps.terminal, `''${Quickshell.shellDir}/assets/wrap_term_launch.sh`, ...entry.command],' \
+          --replace-fail 'entry.execute();' \
+            'Quickshell.execDetached({ command: ["${pkgs.lib.getExe withoutNixGL.package}", ...entry.command], workingDirectory: entry.workingDirectory });'
       '';
     })
   );
@@ -226,7 +232,7 @@ let
       if [[ ! -e $state_dir/scheme.json ]]; then
         caelestia scheme set -n caelestia -f default -m light || true
       fi
-      exec caelestia-shell "$@"
+      exec ${pkgs.lib.getExe withoutNixGL.package} caelestia-shell "$@"
     '';
   };
   moniqueWrapped = wrap moniquePackage;

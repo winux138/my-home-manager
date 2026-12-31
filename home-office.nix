@@ -9,6 +9,7 @@
 }:
 let
   wrap = config.lib.nixGL.wrap;
+  withoutNixGL = import ./hyprland/without-nixgl.nix { inherit pkgs; };
   hyprlandPortal = wrap pkgs.xdg-desktop-portal-hyprland;
   portalPackages = [ pkgs.xdg-desktop-portal ] ++ config.xdg.portal.extraPortals;
 in
@@ -50,6 +51,7 @@ in
 
   programs.foot = {
     enable = true;
+    package = withoutNixGL.wrap pkgs.foot;
     settings = {
       main = {
         term = "xterm-256color";
